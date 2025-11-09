@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Portfolio Design System - Neumorphic + Glassmorphic Blend */
+
+@layer base {
+  :root {
+    /* Base Colors - Light Sky Blues & Whites */
+    --background: 210 100% 97%;
+    --foreground: 220 20% 20%;
+
+    /* Glassmorphic Card */
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 20%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 20%;
+
+    /* Royal Blue Primary */
+    --primary: 220 90% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light Blue Secondary */
+    --secondary: 210 100% 95%;
+    --secondary-foreground: 220 20% 20%;
+
+    /* Muted */
+    --muted: 210 60% 92%;
+    --muted-foreground: 220 15% 50%;
+
+    /* Deep Blue Accent */
+    --accent: 220 70% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Input */
+    --border: 210 50% 88%;
+    --input: 210 50% 90%;
+    --ring: 220 90% 50%;
+
+    --radius: 1rem;
+
+    /* Glassmorphic Effects */
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 0 0% 100% / 0.2;
+    
+    /* Neumorphic Shadows */
+    --shadow-light: 210 100% 100%;
+    --shadow-dark: 210 50% 80%;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(210, 100%, 97%) 0%, hsl(220, 100%, 95%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(220, 90%, 50%) 0%, hsl(220, 70%, 40%) 100%);
+  }
+
+  .dark {
+    /* Dark Mode - Deep Blues & Muted Whites */
+    --background: 220 40% 10%;
+    --foreground: 210 100% 95%;
+
+    --card: 220 35% 15%;
+    --card-foreground: 210 100% 95%;
+
+    --popover: 220 35% 15%;
+    --popover-foreground: 210 100% 95%;
+
+    --primary: 220 90% 55%;
+    --primary-foreground: 220 40% 10%;
+
+    --secondary: 220 30% 20%;
+    --secondary-foreground: 210 100% 95%;
+
+    --muted: 220 30% 25%;
+    --muted-foreground: 210 50% 70%;
+
+    --accent: 220 80% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 30% 25%;
+    --input: 220 30% 22%;
+    --ring: 220 90% 55%;
+
+    --glass-bg: 220 35% 15% / 0.7;
+    --glass-border: 0 0% 100% / 0.1;
+
+    --shadow-light: 220 40% 18%;
+    --shadow-dark: 220 50% 5%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(220, 40%, 10%) 0%, hsl(220, 35%, 15%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(220, 90%, 55%) 0%, hsl(220, 80%, 45%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Inter',sans-serif] antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphic Utility Classes */
+  .glass {
+    background: hsla(var(--glass-bg));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsla(var(--glass-border));
+  }
+
+  /* Neumorphic Shadows */
+  .neu-shadow {
+    box-shadow: 
+      8px 8px 16px hsl(var(--shadow-dark)),
+      -8px -8px 16px hsl(var(--shadow-light));
+  }
+
+  .neu-inset {
+    box-shadow: 
+      inset 4px 4px 8px hsl(var(--shadow-dark)),
+      inset -4px -4px 8px hsl(var(--shadow-light));
+  }
+
+  /* Smooth Animations */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
